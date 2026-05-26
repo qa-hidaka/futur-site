@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
 <style>
-/* ─── RESET & BASE ─── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
   --cream: #faf8f5;
@@ -20,6 +19,7 @@
   --charcoal: #2c2c2a;
   --border: #e4ddd5;
   --white: #ffffff;
+  --line-green: #06C755;
 }
 html { scroll-behavior: smooth; font-size: 16px; }
 body {
@@ -30,467 +30,381 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-a { text-decoration: none; color: inherit; }
+a { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
 ul { list-style: none; }
 img { display: block; width: 100%; }
 
-/* ─── SCROLL REVEAL ─── */
+/* ── REVEAL ── */
 .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1);
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
 }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 .reveal-delay-1 { transition-delay: 0.1s; }
 .reveal-delay-2 { transition-delay: 0.2s; }
 .reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
 
-/* ─── HEADER ─── */
+/* ── HEADER ── */
 .site-header {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 20px 32px;
-  transition: background 0.4s, backdrop-filter 0.4s, padding 0.4s;
+  padding: 18px 24px;
+  transition: background 0.4s, padding 0.4s, border-color 0.4s;
 }
 .site-header.scrolled {
-  background: rgba(250,248,245,0.92);
-  backdrop-filter: blur(12px);
-  padding: 14px 32px;
+  background: rgba(250,248,245,0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 12px 24px;
   border-bottom: 1px solid var(--border);
 }
 .logo {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 22px; font-weight: 300;
-  letter-spacing: 0.12em; color: var(--white);
-  transition: color 0.4s;
+  font-size: 22px; font-weight: 300; letter-spacing: 0.12em;
+  color: #fff; transition: color 0.4s;
 }
 .site-header.scrolled .logo { color: var(--charcoal); }
-.nav-links { display: flex; gap: 28px; }
-.nav-links a {
-  font-size: 11px; letter-spacing: 0.22em;
-  color: rgba(255,255,255,0.75); transition: color 0.3s;
-}
-.site-header.scrolled .nav-links a { color: var(--brown-light); }
-.nav-links a:hover { color: var(--sage); }
-.header-reserve {
-  font-size: 11px; letter-spacing: 0.2em;
+.header-tel {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13px; letter-spacing: 0.08em;
   color: rgba(255,255,255,0.9);
-  border: 1px solid rgba(255,255,255,0.35);
-  padding: 8px 18px; border-radius: 1px;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 8px 16px; border-radius: 2px;
   transition: all 0.3s;
+  /* スマホでタップしやすい最小サイズ確保 */
+  min-height: 44px;
 }
-.site-header.scrolled .header-reserve {
-  color: var(--charcoal);
-  border-color: var(--border);
+.site-header.scrolled .header-tel {
+  color: var(--charcoal); border-color: var(--border);
 }
-.header-reserve:hover {
-  background: var(--sage);
-  border-color: var(--sage);
-  color: #fff;
-}
+.header-tel svg { flex-shrink: 0; }
 
-/* ─── HERO ─── */
+/* ── HERO ── */
 .hero {
   position: relative;
-  height: 100svh; min-height: 600px;
+  height: 100svh; min-height: 580px;
   display: flex; flex-direction: column; justify-content: flex-end;
   overflow: hidden;
 }
 .hero-bg {
   position: absolute; inset: 0;
-  background: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1400&q=85') center/cover no-repeat;
-  transform: scale(1.08);
-  transition: transform 8s cubic-bezier(0.22,1,0.36,1);
+  background: url('https://images.unsplash.com/photo-1626383120723-2a941488860d?w=1200&q=85&auto=format&fit=crop') center/cover no-repeat;
+  transform: scale(1.07);
+  transition: transform 7s cubic-bezier(0.22,1,0.36,1);
 }
 .hero-bg.loaded { transform: scale(1); }
 .hero-overlay {
   position: absolute; inset: 0;
-  background: linear-gradient(
-    160deg,
-    rgba(44,44,42,0.05) 0%,
-    rgba(44,44,42,0.18) 40%,
-    rgba(44,44,42,0.52) 100%
-  );
+  background: linear-gradient(170deg,rgba(44,44,42,.04) 0%,rgba(44,44,42,.15) 35%,rgba(44,44,42,.6) 100%);
 }
 .hero-content {
   position: relative; z-index: 2;
-  max-width: 820px;
-  padding: 0 64px 80px;
+  padding: 0 24px 100px;
 }
 .hero-eyebrow {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 12px; font-weight: 300;
-  letter-spacing: 0.38em; text-transform: uppercase;
-  color: rgba(255,255,255,0.6);
-  margin-bottom: 18px;
-  opacity: 0; transform: translateY(16px);
-  animation: fadeUp 0.8s 0.3s cubic-bezier(0.22,1,0.36,1) forwards;
+  font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+  color: rgba(255,255,255,0.55); margin-bottom: 14px;
+  opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
 }
 .hero-title {
-  font-family: 'Noto Sans JP', sans-serif;
-  font-weight: 300; font-size: clamp(28px, 4vw, 48px);
+  font-weight: 300; font-size: clamp(26px,7vw,44px);
   line-height: 1.7; letter-spacing: 0.04em;
-  color: #fff; margin-bottom: 36px;
-  opacity: 0; transform: translateY(20px);
-  animation: fadeUp 0.9s 0.5s cubic-bezier(0.22,1,0.36,1) forwards;
+  color: #fff; margin-bottom: 28px;
+  opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
 }
 .hero-title em { font-style: normal; color: var(--sage-light); }
-.hero-actions {
-  display: flex; gap: 16px; flex-wrap: wrap;
-  opacity: 0; transform: translateY(16px);
-  animation: fadeUp 0.8s 0.75s cubic-bezier(0.22,1,0.36,1) forwards;
+.hero-cta-group {
+  display: flex; flex-direction: column; gap: 10px;
+  opacity: 0; animation: fadeUp 0.8s 0.75s forwards;
 }
-.btn-primary {
-  display: inline-flex; align-items: center; gap: 12px;
-  background: var(--white); color: var(--charcoal);
-  padding: 16px 32px; font-size: 13px; letter-spacing: 0.18em;
-  border-radius: 1px; transition: background 0.25s, transform 0.2s;
+.hero-btn-line {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--line-green); color: #fff;
+  padding: 16px 20px; border-radius: 3px;
+  font-size: 15px; letter-spacing: 0.1em; font-weight: 400;
+  min-height: 54px;
 }
-.btn-primary:hover { background: var(--sage-pale); transform: translateY(-1px); }
-.btn-primary .arrow-line {
-  width: 32px; height: 1px; background: var(--sage); position: relative;
-}
-.btn-primary .arrow-line::after {
-  content: ''; position: absolute; right: 0; top: -3px;
-  width: 7px; height: 7px;
-  border-right: 1px solid var(--sage); border-top: 1px solid var(--sage);
-  transform: rotate(45deg);
-}
-.btn-secondary {
-  display: inline-flex; align-items: center; gap: 10px;
-  color: rgba(255,255,255,0.8);
-  border: 1px solid rgba(255,255,255,0.3);
-  padding: 16px 28px; font-size: 13px; letter-spacing: 0.15em;
-  border-radius: 1px; transition: all 0.25s;
-}
-.btn-secondary:hover {
-  background: rgba(255,255,255,0.12);
-  color: #fff; border-color: rgba(255,255,255,0.5);
+.hero-btn-tel {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(255,255,255,0.92); color: var(--charcoal);
+  padding: 15px 20px; border-radius: 3px;
+  font-size: 14px; letter-spacing: 0.08em;
+  min-height: 52px;
 }
 .scroll-indicator {
-  position: absolute; bottom: 32px; right: 48px; z-index: 2;
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  position: absolute; bottom: 24px; right: 28px; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
   opacity: 0; animation: fadeIn 1s 1.2s forwards;
 }
-.scroll-indicator span {
-  font-size: 9px; letter-spacing: 0.3em;
-  color: rgba(255,255,255,0.45); writing-mode: vertical-rl;
-}
-.scroll-line {
-  width: 1px; height: 48px; background: rgba(255,255,255,0.25);
-  position: relative; overflow: hidden;
-}
+.scroll-indicator span { font-size: 8px; letter-spacing: 0.3em; color: rgba(255,255,255,0.4); writing-mode: vertical-rl; }
+.scroll-line { width: 1px; height: 40px; background: rgba(255,255,255,0.2); position: relative; overflow: hidden; }
 .scroll-line::after {
   content: ''; position: absolute; top: -100%; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(255,255,255,0.7);
+  width: 100%; height: 100%; background: rgba(255,255,255,0.6);
   animation: scrollDown 1.8s 1.4s infinite;
 }
-@keyframes scrollDown {
-  0% { top: -100%; } 100% { top: 100%; }
-}
-@keyframes fadeUp {
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes fadeIn {
-  to { opacity: 1; }
-}
+@keyframes scrollDown { 0%{top:-100%} 100%{top:100%} }
+@keyframes fadeUp { to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { to{opacity:1} }
 
-/* ─── SECTION COMMON ─── */
-.section { padding: 96px 64px; }
-.section-inner { max-width: 1080px; margin: 0 auto; }
+/* ── SECTION BASE ── */
+.section { padding: 64px 24px; }
+.section-inner { max-width: 960px; margin: 0 auto; }
 .section-label {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 11px; font-weight: 300;
-  letter-spacing: 0.38em; text-transform: uppercase;
-  color: var(--sage); margin-bottom: 16px;
+  font-size: 11px; letter-spacing: 0.38em; text-transform: uppercase;
+  color: var(--sage); margin-bottom: 12px;
 }
 .section-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(28px, 3.5vw, 40px); font-weight: 300;
+  font-size: clamp(26px,6vw,38px); font-weight: 300;
   letter-spacing: 0.04em; line-height: 1.5;
-  color: var(--charcoal); margin-bottom: 40px;
+  color: var(--charcoal); margin-bottom: 32px;
 }
-.divider {
-  width: 40px; height: 1px;
-  background: var(--sage-light); margin-bottom: 40px;
-}
+.divider { width: 36px; height: 1px; background: var(--sage-light); margin-bottom: 32px; }
 
-/* ─── CONCEPT ─── */
+/* ── CONCEPT ── */
 .concept { background: var(--cream); }
-.concept-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px; align-items: center;
+.concept-text { font-size: 15px; line-height: 2.1; color: var(--brown); letter-spacing: 0.04em; margin-bottom: 18px; }
+.concept-photos {
+  display: grid; grid-template-columns: 2fr 1fr; gap: 6px;
+  margin-top: 36px; border-radius: 2px; overflow: hidden;
 }
-.concept-text {
-  font-size: 15px; line-height: 2.1;
-  color: var(--brown); letter-spacing: 0.04em; margin-bottom: 20px;
-}
-.concept-images {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 240px 240px;
-  gap: 8px;
-}
-.concept-img {
-  overflow: hidden; border-radius: 1px;
-}
-.concept-img:first-child {
-  grid-row: 1 / 3; grid-column: 1;
-}
-.concept-img img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
-}
-.concept-img:hover img { transform: scale(1.04); }
+.concept-photo { overflow: hidden; }
+.concept-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
+.concept-photo:hover img { transform: scale(1.04); }
+.concept-photo-sub { display: grid; grid-template-rows: 1fr 1fr; gap: 6px; }
+.concept-photo-main { aspect-ratio: 4/3; }
+.concept-photo-sub-item { overflow: hidden; }
+.concept-photo-sub-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
+.concept-photo-sub-item:hover img { transform: scale(1.04); }
 
-/* ─── MENU ─── */
-.menu-section { background: var(--white); }
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 0;
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
+/* ── PHOTO STRIP ── */
+.photo-strip { display: grid; grid-template-columns: repeat(2,1fr); }
+.photo-strip-cell { aspect-ratio: 1; overflow: hidden; }
+.photo-strip-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
+.photo-strip-cell:hover img { transform: scale(1.05); }
+
+/* ── RESERVE SECTION (新設) ── */
+.reserve-section {
+  background: var(--sage-pale);
+  padding: 64px 24px;
 }
+.reserve-cards {
+  display: flex; flex-direction: column; gap: 14px;
+  margin-top: 8px;
+}
+.reserve-card {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--white); border-radius: 4px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  min-height: 76px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  /* タップ領域確保 */
+  cursor: pointer;
+}
+.reserve-card:active { transform: scale(0.98); }
+.reserve-card:hover { box-shadow: 0 6px 24px rgba(143,168,138,0.15); }
+.reserve-card-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.reserve-card-icon.line { background: var(--line-green); }
+.reserve-card-icon.tel { background: var(--sage); }
+.reserve-card-icon.insta { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+.reserve-card-body { flex: 1; }
+.reserve-card-label { font-size: 12px; color: var(--brown-light); letter-spacing: 0.15em; margin-bottom: 3px; }
+.reserve-card-main { font-size: 16px; letter-spacing: 0.06em; color: var(--charcoal); }
+.reserve-card-sub { font-size: 12px; color: var(--brown-light); margin-top: 2px; }
+.reserve-card-arrow {
+  color: var(--brown-light); flex-shrink: 0;
+  font-size: 18px; line-height: 1;
+}
+
+/* ── MENU ── */
+.menu-section { background: var(--white); }
+.menu-list { border-top: 1px solid var(--border); }
 .menu-item {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 28px 32px;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  transition: background 0.25s;
-  cursor: default;
-}
-.menu-item:hover { background: var(--sage-pale); }
-.menu-name-wrap {}
-.menu-name {
-  font-size: 15px; letter-spacing: 0.06em;
-  color: var(--charcoal); margin-bottom: 4px;
-}
-.menu-sub {
-  font-size: 11px; color: var(--brown-light); letter-spacing: 0.1em;
-}
-.menu-price {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 22px; font-weight: 300;
-  color: var(--sage); white-space: nowrap; text-align: right;
-}
-.menu-price small {
-  font-family: 'Noto Sans JP', sans-serif;
-  font-size: 11px; font-weight: 300;
-}
-
-/* ─── VOICE ─── */
-.voice-section { background: var(--sage-pale); }
-.voice-header {
-  display: flex; align-items: flex-end;
-  justify-content: space-between; margin-bottom: 56px;
-}
-.rating-display { display: flex; align-items: center; gap: 24px; }
-.rating-num-big {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 72px; font-weight: 300;
-  line-height: 1; color: var(--sage);
-}
-.rating-detail {}
-.stars { color: var(--sage); font-size: 18px; letter-spacing: 4px; margin-bottom: 6px; }
-.rating-count { font-size: 12px; color: var(--brown-light); letter-spacing: 0.15em; }
-.voice-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.voice-card {
-  background: var(--white); border-radius: 2px;
-  padding: 32px 28px;
-  transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s;
-}
-.voice-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 48px rgba(143,168,138,0.15);
-}
-.voice-stars { color: var(--sage); font-size: 14px; letter-spacing: 3px; margin-bottom: 16px; }
-.voice-text {
-  font-size: 14px; line-height: 1.95;
-  color: var(--brown); letter-spacing: 0.04em; margin-bottom: 20px;
-}
-.voice-by {
-  font-size: 11px; color: var(--brown-light);
-  letter-spacing: 0.18em;
-  padding-top: 16px; border-top: 1px solid var(--border);
-}
-
-/* ─── INSTAGRAM ─── */
-.insta-section { background: var(--white); }
-.insta-header {
-  display: flex; align-items: center;
-  justify-content: space-between; margin-bottom: 36px;
-}
-.insta-follow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 12px; letter-spacing: 0.2em;
-  color: var(--brown-light); border-bottom: 1px solid var(--border);
-  padding-bottom: 2px; transition: color 0.25s, border-color 0.25s;
-}
-.insta-follow:hover { color: var(--sage); border-color: var(--sage); }
-.insta-icon {
-  width: 20px; height: 20px;
-  background: var(--charcoal); border-radius: 5px;
-  display: flex; align-items: center; justify-content: center;
-  transition: background 0.25s;
-}
-.insta-follow:hover .insta-icon { background: var(--sage); }
-.insta-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 4px;
-}
-.insta-cell {
-  aspect-ratio: 1; overflow: hidden;
-  position: relative;
-}
-.insta-cell img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
-}
-.insta-cell::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: rgba(143,168,138,0);
-  transition: background 0.3s;
-}
-.insta-cell:hover img { transform: scale(1.08); }
-.insta-cell:hover::after { background: rgba(143,168,138,0.25); }
-
-/* ─── INFO ─── */
-.info-section { background: var(--charcoal); }
-.info-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px; align-items: start;
-}
-.info-section .section-label { color: var(--sage-light); }
-.info-section .section-title { color: rgba(255,255,255,0.9); }
-.info-table { width: 100%; border-collapse: collapse; }
-.info-table tr { border-bottom: 1px solid rgba(255,255,255,0.08); }
-.info-table td {
-  padding: 20px 0; font-size: 14px;
-  letter-spacing: 0.05em; vertical-align: top; line-height: 1.85;
-}
-.info-table td:first-child {
-  color: rgba(255,255,255,0.35);
-  font-size: 10px; letter-spacing: 0.25em;
-  width: 80px; padding-top: 23px;
-}
-.info-table td:last-child { color: rgba(255,255,255,0.75); }
-.map-embed {
-  border-radius: 2px; overflow: hidden;
-  height: 300px; background: #444;
-}
-.map-embed iframe {
-  width: 100%; height: 100%; border: none;
-  filter: grayscale(40%) contrast(1.05);
-}
-.info-cta { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
-.btn-map {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  border: 1px solid rgba(255,255,255,0.2);
-  color: rgba(255,255,255,0.65);
-  padding: 16px 24px; font-size: 13px; letter-spacing: 0.18em;
-  border-radius: 1px; transition: all 0.25s;
-}
-.btn-map:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
-.btn-call {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  background: var(--sage); color: #fff;
-  padding: 18px 24px; font-size: 14px; letter-spacing: 0.18em;
-  border-radius: 1px; transition: background 0.25s, transform 0.2s;
-}
-.btn-call:hover { background: #7d9678; transform: translateY(-1px); }
-
-/* ─── FIXED CTA ─── */
-.fixed-cta {
-  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
-  background: rgba(250,248,245,0.95);
-  backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border);
-  padding: 14px 24px 20px;
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  transform: translateY(100%);
-  transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
-}
-.fixed-cta.visible { transform: translateY(0); }
-.cta-call {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  border: 1px solid var(--border); border-radius: 1px;
-  padding: 14px 12px; color: var(--charcoal);
-  font-size: 13px; letter-spacing: 0.1em;
-  background: var(--white); transition: background 0.2s;
-}
-.cta-call:hover { background: var(--sage-pale); }
-.cta-book {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  background: var(--sage); border-radius: 1px;
-  padding: 14px 12px; color: #fff;
-  font-size: 13px; letter-spacing: 0.1em;
+  padding: 20px 4px; border-bottom: 1px solid var(--border);
   transition: background 0.2s;
 }
-.cta-book:hover { background: #7d9678; }
-
-/* ─── FOOTER ─── */
-footer {
-  background: #222220;
-  padding: 48px 64px 40px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.footer-logo {
+.menu-name { font-size: 15px; letter-spacing: 0.05em; color: var(--charcoal); }
+.menu-sub { font-size: 11px; color: var(--brown-light); margin-top: 3px; letter-spacing: 0.08em; }
+.menu-price {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 20px; font-weight: 300;
-  letter-spacing: 0.15em; color: rgba(255,255,255,0.4);
+  font-size: 22px; font-weight: 300; color: var(--sage);
+  white-space: nowrap; text-align: right;
 }
-footer p {
-  font-size: 11px; color: rgba(255,255,255,0.25);
-  letter-spacing: 0.1em; line-height: 1.9; text-align: right;
+.menu-price small { font-family: 'Noto Sans JP',sans-serif; font-size: 11px; }
+
+/* ── VOICE ── */
+.voice-section { background: var(--cream); }
+.rating-row {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 32px; padding: 20px 22px;
+  background: var(--white); border-radius: 4px;
+  border: 1px solid var(--border);
+}
+.rating-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 56px; font-weight: 300; line-height: 1; color: var(--sage);
+}
+.rating-right {}
+.stars-row { color: var(--sage); font-size: 16px; letter-spacing: 3px; }
+.rating-count { font-size: 12px; color: var(--brown-light); letter-spacing: 0.12em; margin-top: 4px; }
+.voice-cards { display: flex; flex-direction: column; gap: 14px; }
+.voice-card {
+  background: var(--white); border-radius: 4px; border: 1px solid var(--border);
+  padding: 24px 22px;
+  transition: box-shadow 0.25s;
+}
+.voice-card:hover { box-shadow: 0 8px 32px rgba(143,168,138,0.12); }
+.voice-stars { color: var(--sage); font-size: 13px; letter-spacing: 3px; margin-bottom: 12px; }
+.voice-text { font-size: 14px; line-height: 1.95; color: var(--brown); letter-spacing: 0.04em; }
+.voice-by { font-size: 11px; color: var(--brown-light); letter-spacing: 0.18em; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+/* ── INSTAGRAM GRID ── */
+.insta-section { background: var(--white); }
+.insta-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.insta-follow-btn {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; letter-spacing: 0.15em; color: var(--brown-light);
+  border-bottom: 1px solid var(--border); padding-bottom: 2px;
+  transition: color 0.25s;
+}
+.insta-follow-btn:hover { color: var(--sage); }
+.insta-icon-badge {
+  width: 20px; height: 20px;
+  background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+  border-radius: 5px; display: flex; align-items: center; justify-content: center;
+}
+.insta-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; }
+.insta-cell { aspect-ratio: 1; overflow: hidden; position: relative; }
+.insta-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
+.insta-cell:hover img { transform: scale(1.07); }
+.insta-cell::after { content: ''; position: absolute; inset: 0; background: rgba(143,168,138,0); transition: background 0.3s; }
+.insta-cell:hover::after { background: rgba(143,168,138,0.2); }
+.insta-cta {
+  margin-top: 18px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 15px;
+  background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+  border-radius: 3px; color: #fff;
+  font-size: 14px; letter-spacing: 0.12em;
+  min-height: 52px;
 }
 
-/* ─── RESPONSIVE ─── */
-@media (max-width: 900px) {
-  .section { padding: 72px 28px; }
-  .hero-content { padding: 0 28px 72px; }
-  .concept-layout { grid-template-columns: 1fr; gap: 48px; }
-  .concept-images { grid-template-rows: 200px 200px; }
-  .voice-grid { grid-template-columns: 1fr; }
-  .voice-header { flex-direction: column; align-items: flex-start; gap: 24px; }
-  .insta-grid { grid-template-columns: repeat(3, 1fr); }
-  .info-layout { grid-template-columns: 1fr; gap: 48px; }
-  .nav-links { display: none; }
-  footer { flex-direction: column; gap: 16px; text-align: center; }
-  footer p { text-align: center; }
+/* ── ACCESS ── */
+.access-section { background: var(--charcoal); padding: 64px 24px; }
+.access-section .section-label { color: var(--sage-light); }
+.access-section .section-title { color: rgba(255,255,255,0.9); }
+.map-wrap {
+  border-radius: 4px; overflow: hidden;
+  height: 240px; margin-bottom: 28px;
+  border: 1px solid rgba(255,255,255,0.08);
 }
-@media (max-width: 600px) {
-  .menu-grid { grid-template-columns: 1fr; }
-  .insta-grid { grid-template-columns: repeat(3, 1fr); }
+.map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+.info-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+.info-table tr { border-bottom: 1px solid rgba(255,255,255,0.07); }
+.info-table td { padding: 16px 0; font-size: 14px; letter-spacing: 0.04em; vertical-align: top; line-height: 1.85; }
+.info-table td:first-child { color: rgba(255,255,255,0.3); font-size: 10px; letter-spacing: 0.22em; width: 72px; padding-top: 19px; }
+.info-table td:last-child { color: rgba(255,255,255,0.75); }
+.access-cta { display: flex; flex-direction: column; gap: 10px; }
+.btn-gmap {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7);
+  padding: 15px; border-radius: 3px; font-size: 13px; letter-spacing: 0.15em;
+  min-height: 52px; transition: border-color 0.25s, color 0.25s;
+}
+.btn-gmap:hover { border-color: rgba(255,255,255,0.45); color: #fff; }
+.btn-tel-dark {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--sage); color: #fff;
+  padding: 17px; border-radius: 3px;
+  font-size: 15px; letter-spacing: 0.1em;
+  min-height: 56px; transition: background 0.25s;
+}
+.btn-tel-dark:hover { background: #7d9678; }
+.btn-tel-dark .tel-num { font-family: 'Cormorant Garamond',serif; font-size: 20px; font-weight: 300; }
+
+/* ── FIXED CTA ── */
+.fixed-cta {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 400;
+  background: rgba(250,248,245,0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+  transform: translateY(110%);
+  transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);
+}
+.fixed-cta.visible { transform: translateY(0); }
+.fcta-line {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  background: var(--line-green); border-radius: 4px;
+  padding: 10px 4px; color: #fff; min-height: 54px;
+}
+.fcta-tel {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  background: var(--sage); border-radius: 4px;
+  padding: 10px 4px; color: #fff; min-height: 54px;
+}
+.fcta-insta {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+  border-radius: 4px; padding: 10px 4px; color: #fff; min-height: 54px;
+}
+.fcta-label { font-size: 10px; letter-spacing: 0.08em; opacity: 0.9; }
+
+/* ── FOOTER ── */
+footer {
+  background: #1e1e1c;
+  padding: 36px 24px calc(36px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+.footer-logo { font-family: 'Cormorant Garamond',serif; font-size: 20px; font-weight: 300; letter-spacing: 0.15em; color: rgba(255,255,255,0.35); margin-bottom: 14px; }
+footer p { font-size: 11px; color: rgba(255,255,255,0.22); letter-spacing: 0.08em; line-height: 2; }
+
+/* ── DESKTOP ── */
+@media (min-width: 768px) {
+  .section { padding: 88px 48px; }
+  .reserve-section { padding: 88px 48px; }
+  .access-section { padding: 88px 48px; }
+  .hero-content { padding: 0 64px 88px; max-width: 640px; }
+  .hero-cta-group { flex-direction: row; }
+  .hero-btn-line, .hero-btn-tel { flex: 1; }
+  .concept-photos { grid-template-columns: 3fr 2fr; }
+  .concept-photo-main { aspect-ratio: 16/10; }
+  .photo-strip { grid-template-columns: repeat(4,1fr); }
+  .voice-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .insta-grid { grid-template-columns: repeat(6,1fr); }
+  .insta-cta { display: none; }
+  .map-wrap { height: 320px; }
+  .fixed-cta { max-width: 480px; left: 50%; right: auto; transform: translate(-50%,110%); border-radius: 12px 12px 0 0; }
+  .fixed-cta.visible { transform: translate(-50%,0); }
 }
 </style>
 </head>
 <body>
 
-<!-- ── HEADER ── -->
+<!-- ══ HEADER ══ -->
 <header class="site-header" id="header">
   <a href="#" class="logo">futur</a>
-  <nav class="nav-links">
-    <a href="#concept">concept</a>
-    <a href="#menu">menu</a>
-    <a href="#voice">voice</a>
-    <a href="#access">access</a>
-  </nav>
-  <a href="tel:042-425-4133" class="header-reserve">RESERVE</a>
+  <!-- ① tel:リンク → スマホで直接タップ発信 -->
+  <a href="tel:0424254133" class="header-tel">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.1 5.17 2 2 0 015.08 3h3a2 2 0 012 1.72 12.07 12.07 0 00.7 2.81 2 2 0 01-.45 2.11L9.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.07 12.07 0 002.81.7A2 2 0 0122 16.92z"/>
+    </svg>
+    予約する
+  </a>
 </header>
 
-<!-- ── HERO ── -->
+<!-- ══ HERO ══ -->
 <section class="hero" id="hero">
   <div class="hero-bg" id="heroBg"></div>
   <div class="hero-overlay"></div>
@@ -501,12 +415,21 @@ footer p {
       <em>あなたらしい</em>髪に<br>
       出会う場所。
     </h1>
-    <div class="hero-actions">
-      <a href="tel:042-425-4133" class="btn-primary">
-        ご予約・お問い合わせ
-        <span class="arrow-line"></span>
+    <!-- ② ヒーロー内LINE＋電話CTA -->
+    <div class="hero-cta-group">
+      <a href="https://line.me/R/ti/p/@futur_hibarigaoka" class="hero-btn-line">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+          <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+        </svg>
+        LINEで予約する
       </a>
-      <a href="#menu" class="btn-secondary">メニューを見る</a>
+      <!-- ① tel:リンク -->
+      <a href="tel:0424254133" class="hero-btn-tel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.1 5.17 2 2 0 015.08 3h3a2 2 0 012 1.72 12.07 12.07 0 00.7 2.81 2 2 0 01-.45 2.11L9.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.07 12.07 0 002.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        電話で予約
+      </a>
     </div>
   </div>
   <div class="scroll-indicator">
@@ -515,118 +438,128 @@ footer p {
   </div>
 </section>
 
-<!-- ── CONCEPT ── -->
+<!-- ══ CONCEPT ══ -->
 <section class="section concept" id="concept">
   <div class="section-inner">
-    <div class="concept-layout">
-      <div>
-        <p class="section-label reveal">concept</p>
-        <h2 class="section-title reveal reveal-delay-1">
-          心地よい空間で、<br>ていねいな時間を。
-        </h2>
-        <div class="divider reveal reveal-delay-2"></div>
-        <p class="concept-text reveal reveal-delay-2">
-          ひばりヶ丘駅から徒歩5分。<br>
-          日常の中にある、ちいさな非日常。
-        </p>
-        <p class="concept-text reveal reveal-delay-3">
-          季節に寄り添うナチュラルなスタイルと、スタッフとの会話が生まれるアットホームな空間。大切な時間をゆっくりとお過ごしください。
-        </p>
-        <p class="concept-text reveal reveal-delay-4">
-          お客様ひとりひとりの髪質・ライフスタイルに合わせたスタイルをご提案します。
-        </p>
+    <p class="section-label reveal">concept</p>
+    <h2 class="section-title reveal reveal-delay-1">心地よい空間で、<br>ていねいな時間を。</h2>
+    <div class="divider reveal reveal-delay-1"></div>
+    <p class="concept-text reveal reveal-delay-2">ひばりヶ丘駅から徒歩5分。日常の中にある、ちいさな非日常。</p>
+    <p class="concept-text reveal reveal-delay-2">季節に寄り添うナチュラルなスタイルと、スタッフとの会話が生まれるアットホームな空間。お客様ひとりひとりの髪質・ライフスタイルに合わせたスタイルをご提案します。</p>
+    <div class="concept-photos reveal reveal-delay-3">
+      <div class="concept-photo concept-photo-main">
+        <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=800&q=80&auto=format&fit=crop" alt="サロン内装" loading="lazy">
       </div>
-      <div class="concept-images reveal reveal-delay-2">
-        <div class="concept-img">
-          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="サロン内装" loading="lazy">
+      <div class="concept-photo-sub">
+        <div class="concept-photo-sub-item">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=400&q=80&auto=format&fit=crop" alt="カット" loading="lazy">
         </div>
-        <div class="concept-img">
-          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=80" alt="カットシーン" loading="lazy">
-        </div>
-        <div class="concept-img">
-          <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=400&q=80" alt="仕上がり" loading="lazy">
+        <div class="concept-photo-sub-item">
+          <img src="https://images.unsplash.com/photo-1634302086657-6ae99f3a50e3?w=400&q=80&auto=format&fit=crop" alt="スタイリング" loading="lazy">
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── MENU ── -->
+<!-- ══ PHOTO STRIP ══ -->
+<div class="photo-strip">
+  <div class="photo-strip-cell"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=400&q=75&auto=format&fit=crop" alt="カラー" loading="lazy"></div>
+  <div class="photo-strip-cell"><img src="https://images.unsplash.com/photo-1584589167171-541ce45f1eea?w=400&q=75&auto=format&fit=crop" alt="カット" loading="lazy"></div>
+  <div class="photo-strip-cell"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400&q=75&auto=format&fit=crop" alt="トリートメント" loading="lazy"></div>
+  <div class="photo-strip-cell"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400&q=75&auto=format&fit=crop" alt="仕上がり" loading="lazy"></div>
+</div>
+
+<!-- ══ ② 予約・お問い合わせ導線 ══ -->
+<section class="reserve-section" id="reserve">
+  <div class="section-inner">
+    <p class="section-label reveal">reserve</p>
+    <h2 class="section-title reveal reveal-delay-1">ご予約・<br class="sp-only">お問い合わせ</h2>
+    <div class="reserve-cards">
+
+      <!-- LINE -->
+      <a href="https://line.me/R/ti/p/@futur_hibarigaoka" class="reserve-card reveal reveal-delay-1">
+        <div class="reserve-card-icon line">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+            <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+          </svg>
+        </div>
+        <div class="reserve-card-body">
+          <div class="reserve-card-label">おすすめ</div>
+          <div class="reserve-card-main">LINEで予約・相談</div>
+          <div class="reserve-card-sub">24時間受付・写真での相談OK</div>
+        </div>
+        <div class="reserve-card-arrow">›</div>
+      </a>
+
+      <!-- 電話 -->
+      <!-- ① tel:リンク -->
+      <a href="tel:0424254133" class="reserve-card reveal reveal-delay-2">
+        <div class="reserve-card-icon tel">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.1 5.17 2 2 0 015.08 3h3a2 2 0 012 1.72 12.07 12.07 0 00.7 2.81 2 2 0 01-.45 2.11L9.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.07 12.07 0 002.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+        </div>
+        <div class="reserve-card-body">
+          <div class="reserve-card-label">電話</div>
+          <div class="reserve-card-main">042-425-4133</div>
+          <div class="reserve-card-sub">平日10:00〜19:00 / 土日祝9:30〜18:00</div>
+        </div>
+        <div class="reserve-card-arrow">›</div>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/futur_hibarigaoka/" class="reserve-card reveal reveal-delay-3">
+        <div class="reserve-card-icon insta">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/>
+          </svg>
+        </div>
+        <div class="reserve-card-body">
+          <div class="reserve-card-label">Instagram</div>
+          <div class="reserve-card-main">@futur_hibarigaoka</div>
+          <div class="reserve-card-sub">スタイル・サロン情報を発信中</div>
+        </div>
+        <div class="reserve-card-arrow">›</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ MENU ══ -->
 <section class="section menu-section" id="menu">
   <div class="section-inner">
     <p class="section-label reveal">menu</p>
     <h2 class="section-title reveal reveal-delay-1">メニュー</h2>
-    <ul class="menu-grid reveal reveal-delay-2">
-      <li class="menu-item">
-        <div class="menu-name-wrap">
-          <div class="menu-name">カット</div>
-          <div class="menu-sub">学割あり</div>
-        </div>
-        <div class="menu-price">¥4,200</div>
-      </li>
-      <li class="menu-item">
-        <div class="menu-name-wrap">
-          <div class="menu-name">カラー</div>
-          <div class="menu-sub">ミストカラー ¥5,250〜</div>
-        </div>
-        <div class="menu-price">¥4,200<small>〜</small></div>
-      </li>
-      <li class="menu-item">
-        <div class="menu-name-wrap">
-          <div class="menu-name">パーマ</div>
-          <div class="menu-sub">ミストパーマ ¥9,450〜</div>
-        </div>
-        <div class="menu-price">¥8,400<small>〜</small></div>
-      </li>
-      <li class="menu-item">
-        <div class="menu-name-wrap">
-          <div class="menu-name">縮毛矯正</div>
-        </div>
-        <div class="menu-price">¥13,650<small>〜</small></div>
-      </li>
-      <li class="menu-item">
-        <div class="menu-name-wrap">
-          <div class="menu-name">トリートメント</div>
-        </div>
-        <div class="menu-price">¥2,100<small>〜</small></div>
-      </li>
-      <li class="menu-item">
-        <div class="menu-name-wrap">
-          <div class="menu-name">まつ毛エクステ</div>
-        </div>
-        <div class="menu-price">¥3,000<small>〜</small></div>
-      </li>
-      <li class="menu-item">
-        <div class="menu-name-wrap">
-          <div class="menu-name">着付</div>
-        </div>
-        <div class="menu-price">¥7,350<small>〜</small></div>
-      </li>
-      <li class="menu-item">
-        <div class="menu-name-wrap">
-          <div class="menu-name">メイク</div>
-        </div>
-        <div class="menu-price">¥4,200<small>〜</small></div>
-      </li>
+    <ul class="menu-list reveal reveal-delay-2">
+      <li class="menu-item"><div><div class="menu-name">カット</div><div class="menu-sub">学割あり</div></div><div class="menu-price">¥4,200</div></li>
+      <li class="menu-item"><div><div class="menu-name">カラー</div><div class="menu-sub">ミストカラー ¥5,250〜</div></div><div class="menu-price">¥4,200<small>〜</small></div></li>
+      <li class="menu-item"><div><div class="menu-name">パーマ</div><div class="menu-sub">ミストパーマ ¥9,450〜</div></div><div class="menu-price">¥8,400<small>〜</small></div></li>
+      <li class="menu-item"><div><div class="menu-name">縮毛矯正</div></div><div class="menu-price">¥13,650<small>〜</small></div></li>
+      <li class="menu-item"><div><div class="menu-name">トリートメント</div></div><div class="menu-price">¥2,100<small>〜</small></div></li>
+      <li class="menu-item"><div><div class="menu-name">まつ毛エクステ</div></div><div class="menu-price">¥3,000<small>〜</small></div></li>
+      <li class="menu-item"><div><div class="menu-name">着付</div></div><div class="menu-price">¥7,350<small>〜</small></div></li>
+      <li class="menu-item"><div><div class="menu-name">メイク</div></div><div class="menu-price">¥4,200<small>〜</small></div></li>
     </ul>
   </div>
 </section>
 
-<!-- ── VOICE ── -->
+<!-- ══ VOICE ══ -->
 <section class="section voice-section" id="voice">
   <div class="section-inner">
     <p class="section-label reveal">voice</p>
-    <div class="voice-header">
-      <h2 class="section-title reveal reveal-delay-1" style="margin-bottom:0">お客様の声</h2>
-      <div class="rating-display reveal reveal-delay-2">
-        <div class="rating-num-big">4.9</div>
-        <div class="rating-detail">
-          <div class="stars">★★★★★</div>
-          <div class="rating-count">67件のクチコミ</div>
-        </div>
+    <h2 class="section-title reveal reveal-delay-1">お客様の声</h2>
+    <div class="rating-row reveal reveal-delay-2">
+      <div class="rating-big">4.9</div>
+      <div class="rating-right">
+        <div class="stars-row">★★★★★</div>
+        <div class="rating-count">Googleクチコミ 67件</div>
       </div>
     </div>
-    <div class="voice-grid">
+    <div class="voice-cards">
       <div class="voice-card reveal reveal-delay-1">
         <div class="voice-stars">★★★★★</div>
         <p class="voice-text">スタッフの方たちは明るく親切で、とてもアットホームな美容室です。初めての方も入りやすい雰囲気で、仕上がりもとても満足でした。</p>
@@ -634,166 +567,157 @@ footer p {
       </div>
       <div class="voice-card reveal reveal-delay-2">
         <div class="voice-stars">★★★★★</div>
-        <p class="voice-text">トリートメントカラーが最高です。ツヤツヤのサラサラで、髪が生き返った感じがしました。いつまでも触っていたくなります。</p>
+        <p class="voice-text">トリートメントカラーが最高です。ツヤツヤのサラサラで、髪が生き返った感じ。いつまでも触っていたくなります。</p>
         <p class="voice-by">あべべ さん</p>
       </div>
       <div class="voice-card reveal reveal-delay-3">
         <div class="voice-stars">★★★★★</div>
-        <p class="voice-text">カット・カラー・トリートメントをお願いしました。仕上がりにびっくり。つやつやさらさらで、髪が生き返りました。とても気に入っています。</p>
+        <p class="voice-text">カット・カラー・トリートメントをお願いしました。仕上がりにびっくり。つやつやさらさらで、髪が生き返りました。</p>
         <p class="voice-by">miki さん</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── INSTAGRAM ── -->
+<!-- ══ INSTAGRAM ══ -->
 <section class="section insta-section" id="instagram">
   <div class="section-inner">
-    <div class="insta-header">
+    <div class="insta-header-row">
       <div>
         <p class="section-label reveal">instagram</p>
         <h2 class="section-title reveal reveal-delay-1" style="margin-bottom:0">スタイルギャラリー</h2>
       </div>
-      <a href="#" class="insta-follow reveal reveal-delay-2">
-        <div class="insta-icon">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-            <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="2"/>
-            <circle cx="12" cy="12" r="5" stroke="white" stroke-width="2"/>
-            <circle cx="17.5" cy="6.5" r="1.2" fill="white"/>
+      <a href="https://www.instagram.com/futur_hibarigaoka/" class="insta-follow-btn reveal reveal-delay-2">
+        <div class="insta-icon-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/>
           </svg>
         </div>
-        @futur_hibarigaoka
+        フォローする
       </a>
     </div>
     <div class="insta-grid reveal reveal-delay-2">
-      <div class="insta-cell"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=300&q=75" alt="" loading="lazy"></div>
-      <div class="insta-cell"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=300&q=75" alt="" loading="lazy"></div>
-      <div class="insta-cell"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=300&q=75" alt="" loading="lazy"></div>
-      <div class="insta-cell"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=300&q=75" alt="" loading="lazy"></div>
-      <div class="insta-cell"><img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=300&q=75" alt="" loading="lazy"></div>
-      <div class="insta-cell"><img src="https://images.unsplash.com/photo-1571875257727-256c39da42af?w=300&q=75" alt="" loading="lazy"></div>
+      <div class="insta-cell"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=300&q=75&auto=format&fit=crop" alt="" loading="lazy"></div>
+      <div class="insta-cell"><img src="https://images.unsplash.com/photo-1634302086657-6ae99f3a50e3?w=300&q=75&auto=format&fit=crop" alt="" loading="lazy"></div>
+      <div class="insta-cell"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=300&q=75&auto=format&fit=crop" alt="" loading="lazy"></div>
+      <div class="insta-cell"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=300&q=75&auto=format&fit=crop" alt="" loading="lazy"></div>
+      <div class="insta-cell"><img src="https://images.unsplash.com/photo-1584589167171-541ce45f1eea?w=300&q=75&auto=format&fit=crop" alt="" loading="lazy"></div>
+      <div class="insta-cell"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=300&q=75&auto=format&fit=crop" alt="" loading="lazy"></div>
     </div>
+    <!-- スマホ用Instagramフォローボタン -->
+    <a href="https://www.instagram.com/futur_hibarigaoka/" class="insta-cta reveal reveal-delay-3">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+        <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/>
+      </svg>
+      Instagramをフォローする
+    </a>
   </div>
 </section>
 
-<!-- ── ACCESS / INFO ── -->
-<section class="section info-section" id="access">
+<!-- ══ ACCESS ══ -->
+<section class="access-section" id="access">
   <div class="section-inner">
-    <div class="info-layout">
-      <div>
-        <p class="section-label reveal">access &amp; hours</p>
-        <h2 class="section-title reveal reveal-delay-1">店舗情報</h2>
-        <table class="info-table reveal reveal-delay-2">
-          <tbody>
-            <tr>
-              <td>SALON</td>
-              <td>美容室 futur（フテュール）</td>
-            </tr>
-            <tr>
-              <td>ADDRESS</td>
-              <td>東京都西東京市ひばりヶ丘北1-7-16 1階</td>
-            </tr>
-            <tr>
-              <td>TEL</td>
-              <td>042-425-4133</td>
-            </tr>
-            <tr>
-              <td>HOURS</td>
-              <td>
-                平日　10:00〜19:00<br>
-                土・日・祝　9:30〜18:00<br>
-                <span style="font-size:12px;opacity:0.45">※パーマは各1時間前まで</span>
-              </td>
-            </tr>
-            <tr>
-              <td>CLOSED</td>
-              <td>毎週火曜日・第3水曜日</td>
-            </tr>
-            <tr>
-              <td>ACCESS</td>
-              <td>西武池袋線 ひばりヶ丘駅 徒歩5分</td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="info-cta reveal reveal-delay-3">
-          <a href="https://maps.google.com/?q=東京都西東京市ひばりヶ丘北1-7-16" target="_blank" class="btn-map">Google Map で見る</a>
-          <a href="tel:042-425-4133" class="btn-call">電話でご予約 · 042-425-4133</a>
-        </div>
-      </div>
-      <div class="reveal reveal-delay-2">
-        <div class="map-embed">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3238.6!2d139.550443!3d35.752974!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDQ1JzEwLjciTiAxMznCsDMzJzAxLjYiRQ!5e0!3m2!1sja!2sjp!4v1620000000000!5m2!1sja!2sjp"
-            allowfullscreen="" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-      </div>
+    <p class="section-label reveal">access &amp; hours</p>
+    <h2 class="section-title reveal reveal-delay-1">店舗情報</h2>
+
+    <!-- ③ 正しいGoogle Map埋め込み（住所で店舗ピン表示） -->
+    <div class="map-wrap reveal reveal-delay-2">
+      <iframe
+        src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=東京都西東京市ひばりヶ丘北1-7-16&zoom=16&language=ja"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="futur 美容室 地図">
+      </iframe>
+    </div>
+
+    <table class="info-table reveal reveal-delay-2">
+      <tbody>
+        <tr><td>SALON</td><td>美容室 futur（フテュール）</td></tr>
+        <tr><td>ADDRESS</td><td>東京都西東京市ひばりヶ丘北1-7-16 1階</td></tr>
+        <!-- ① tel:リンク -->
+        <tr><td>TEL</td><td><a href="tel:0424254133" style="color:rgba(255,255,255,.75);text-decoration:underline;text-underline-offset:3px">042-425-4133</a></td></tr>
+        <tr><td>HOURS</td><td>平日　10:00〜19:00<br>土・日・祝　9:30〜18:00<br><span style="font-size:12px;opacity:.4">※パーマは各1時間前まで</span></td></tr>
+        <tr><td>CLOSED</td><td>毎週火曜日・第3水曜日</td></tr>
+        <tr><td>ACCESS</td><td>西武池袋線 ひばりヶ丘駅 徒歩5分</td></tr>
+      </tbody>
+    </table>
+
+    <div class="access-cta reveal reveal-delay-3">
+      <a href="https://maps.google.com/?q=東京都西東京市ひばりヶ丘北1-7-16" target="_blank" rel="noopener" class="btn-gmap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        Google Map で道案内
+      </a>
+      <!-- ① tel:リンク -->
+      <a href="tel:0424254133" class="btn-tel-dark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.1 5.17 2 2 0 015.08 3h3a2 2 0 012 1.72 12.07 12.07 0 00.7 2.81 2 2 0 01-.45 2.11L9.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.07 12.07 0 002.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        <span class="tel-num">042-425-4133</span>
+        &nbsp;電話でご予約
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ── FOOTER ── -->
 <footer>
   <div class="footer-logo">futur</div>
-  <p>
-    © 2025 futur hair salon<br>
-    東京都西東京市ひばりヶ丘北1-7-16 1F<br>
-    西武池袋線 ひばりヶ丘駅 徒歩5分
-  </p>
+  <p>© 2025 futur hair salon<br>東京都西東京市ひばりヶ丘北1-7-16 1F<br>西武池袋線 ひばりヶ丘駅 徒歩5分</p>
 </footer>
 
-<!-- ── FIXED CTA ── -->
+<!-- ══ ② 固定CTA（LINE・電話・Instagram 3列） ══ -->
 <div class="fixed-cta" id="fixedCta">
-  <a href="tel:042-425-4133" class="cta-call">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.1 5.17 2 2 0 015.08 3h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+  <a href="https://line.me/R/ti/p/@futur_hibarigaoka" class="fcta-line">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+      <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
     </svg>
-    電話で予約
+    <span class="fcta-label">LINE予約</span>
   </a>
-  <a href="tel:042-425-4133" class="cta-book">
-    ご予約はこちら →
+  <!-- ① tel:リンク -->
+  <a href="tel:0424254133" class="fcta-tel">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.1 5.17 2 2 0 015.08 3h3a2 2 0 012 1.72 12.07 12.07 0 00.7 2.81 2 2 0 01-.45 2.11L9.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.07 12.07 0 002.81.7A2 2 0 0122 16.92z"/>
+    </svg>
+    <span class="fcta-label">電話予約</span>
+  </a>
+  <a href="https://www.instagram.com/futur_hibarigaoka/" class="fcta-insta">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+      <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/>
+    </svg>
+    <span class="fcta-label">Instagram</span>
   </a>
 </div>
 
 <script>
-// ── Hero bg zoom ──
+// Hero bg zoom
 window.addEventListener('load', () => {
   document.getElementById('heroBg').classList.add('loaded');
 });
 
-// ── Header scroll ──
+// Header + fixed CTA scroll
 const header = document.getElementById('header');
-window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 60);
-}, { passive: true });
-
-// ── Fixed CTA ──
 const fixedCta = document.getElementById('fixedCta');
 window.addEventListener('scroll', () => {
-  fixedCta.classList.toggle('visible', window.scrollY > window.innerHeight * 0.5);
+  const y = window.scrollY;
+  header.classList.toggle('scrolled', y > 60);
+  fixedCta.classList.toggle('visible', y > window.innerHeight * 0.45);
 }, { passive: true });
 
-// ── Scroll Reveal ──
-const revealEls = document.querySelectorAll('.reveal');
+// Scroll reveal
 const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      observer.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-revealEls.forEach(el => observer.observe(el));
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-// ── Smooth scroll for nav ──
+// Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
-    const target = document.querySelector(a.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
   });
 });
 </script>
